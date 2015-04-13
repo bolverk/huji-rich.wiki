@@ -1,4 +1,8 @@
-In the main loop stage, the simulation is advanced in time iteratively until a certain condition is met. This is accomplished using the function main_loop declared in ./source/newtonian/test_2d/main_loop_2d.hpp. This function accepts five arguments. The first argument is a reference to the simulation. The second argument is a termination condition, which tells the simulation when to stop. The third argument is a pointer to the time advance scheme. At the moment only two schemes are available: first and second order. The fourth is a pointer to the diagnostic function, with which the user can write data to the disk or to the screen. The fifth and last one is a function for manual manipulation of the simulation data. This is mostly used, but not limited to, adaptive mesh refinement. We will discuss these components in the next subsections.
+In the main loop stage, the simulation is advanced in time iteratively until a certain condition is met. This is accomplished using the function main_loop declared in 
+
+`./source/newtonian/test_2d/main_loop_2d.hpp`
+
+This function accepts five arguments. The first argument is a reference to the simulation. The second argument is a termination condition, which tells the simulation when to stop. The third argument is a pointer to the time advance scheme. At the moment only two schemes are available: first and second order. The fourth is a pointer to the diagnostic function, with which the user can write data to the disk or to the screen. The fifth and last one is a function for manual manipulation of the simulation data. This is mostly used, but not limited to, adaptive mesh refinement. We will discuss these components in the next subsections.
 
 # Stopping Condition
 
