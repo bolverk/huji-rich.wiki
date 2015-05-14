@@ -41,3 +41,11 @@ We run two Delaunay triangulations on a group of points. The first one is used t
 At first we thought we'll just use Tetgen's Delaunay Triangulation's ability, run it twice and convert the result to the Voronoi Tessellation ourselves. This is why you'll find the `DelaunayVoronoi` class (in `DelaunayVoronoi.hpp`). This class is incomplete and is entirely commented out, because we realized we can just use Tetgen's Voronoi calculations on the second run. So we've created the `TetGenTessellation` that implements the `Tessellation3D` interface.
 
 Since we want the user to choose which Ghost busting technique to use, we've made it a template class: `TetGenTessellation<GhostBusterType>` . To instantiate, just choose your GhostBuster type.
+
+#C++ considerations#
+Due to various reasons, we didn't want to force C++11 compatibility - the program needs to compile on C++03 compliant compilers. We also use Boost, but don't want any of the Boost libraries - just the Boost headers. This forced us to make several concessions:
+
+1. No `auto` variable definitions.
+2. No `std::unordered_set` and `std::unordered_map`, as these were unavailable in C++03. Instead we use the Boost variants: `boost::unordered::unordered_set` and `boost::unordered::unordered_map`.
+3. We also can't use `std::hash`, so we have the more verbose explicit references to our hash classes.
+4. Strict `std::vector` requirements - In C++11, a does not need to be [CopyAssignable](http://en.cppreference.com/w/cpp/concept/CopyAssignable) to be placed in a vector. We used this in the `Face` class which is immutable, so it doesn't have a copy constructor. The C++03 `std::vector` requires CopyAssignable types, so in C++03 we made a `const` public data member non-const. This is ugly but necessary.
