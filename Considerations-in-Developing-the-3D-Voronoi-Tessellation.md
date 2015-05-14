@@ -1,7 +1,7 @@
 #Introduction#
 The previous version of huji-rich used two-dimensional Voronoi tessellations as its basic calculation. It was time to improve this, and move to three-dimensional calculations. For that end, the 3D subproject (located in the `source/3D` directory) was created.
 
-The 3D subproject contains a general 3D Voronoi tessellation interface that is compatible with the rest of the application. It also contains a specific implementation by wrapping the [tetgen (http://wias-berlin.de/software/tetgen/)] package. 
+The 3D subproject contains a general 3D Voronoi tessellation interface that is compatible with the rest of the application. It also contains a specific implementation by wrapping the [tetgen](http://wias-berlin.de/software/tetgen/) package. 
 
 This document describes some of the considerations for the implementation.
 
@@ -21,4 +21,4 @@ The problem with the repository is that adding a new vector is an O(logN) operat
 #Hiding Tetgen#
 We have decided we want to use [Tetgen (http://wias-berlin.de/software/tetgen/)] for implementation the Delaunay tessellation. However, we didn't want to limit ourselves to Tetgen, should a better implementation come along. For this we've created the `Delaunay` interface (defined in `sources/3D/Voronoi/Delaunay.hpp`) which hides the internal Delaunay implementation details. There's also a concrete implementation that wraps Tetgen, in the `TetGenDelaunay` class.
 
-The Tetgen wrapper needs to access the `tetgen.h` header file, obviously. We didn't want to force our users to add this file to their include paths, so we used the quite handy [PIMPL idiom ("http://en.wikibooks.org/wiki/C%2B%2B_Programming/Idioms#Pointer_To_Implementation_.28pImpl.29")]
+The Tetgen wrapper needs to access the `tetgen.h` header file, obviously. We didn't want to force our users to add this file to their include paths, so we used the quite handy [PIMPL idiom]("http://en.wikibooks.org/wiki/C%2B%2B_Programming/Idioms#Pointer_To_Implementation_.28pImpl.29")
