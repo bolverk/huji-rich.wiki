@@ -124,7 +124,7 @@ def test_extract_contour():
     pylab.show()
 ```
 
-== Function Fitting ==
+# Function Fitting #
 This section will demonstrate how to use the [lmfit](https://pypi.python.org/pypi/lmfit/) python package to fit data to some multivariate function. In this example we start out with some 2D profile which we denote as "original" (in this case, it is a Gaussian). We then add random noise to obscure the original image. This profile we denote as "measured". Finally, we use function fitting to reconstruct the original image.
 ```python
 class MyFunc:
