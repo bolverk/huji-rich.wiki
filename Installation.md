@@ -2,7 +2,7 @@
 ## Automatic Install
 First, download the files into the desired directory
 
-    git clone git@github.com:bolverk/huji-rich.git .
+    git clone https://github.com/bolverk/huji-rich.git .
 
 The following command will download all the dependencies, install them, and set the environment variables accordingly (this may take a while)
 
