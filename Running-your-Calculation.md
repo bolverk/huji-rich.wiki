@@ -45,3 +45,13 @@ If you want to use a configuration that is not on the list you will have to cuto
 `make CFLAGS=”-Wreorder -Weffc++”`
 
 Refer to the makefile manual for more details.
+
+# scons
+
+The serial version of the library can also be built using scons
+
+`scons`
+
+The default compiler for scons is clang, but this can be changed to gcc using 
+
+`scons compiler=g++`
