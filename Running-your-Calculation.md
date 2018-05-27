@@ -1,4 +1,4 @@
-First of all, we highly recommend that you start out with one of the examples in the “tests” folder rather than trying to writing your calculation from scratch. The tests folder contains a large variety of problems, so most chances are you will find something close to what you need. 
+First of all, we highly recommend that you start out with one of the examples in the “tests” folder rather than trying to write your calculation from scratch. The tests folder contains a large variety of problems, so most chances are you will find something close to what you need. 
 
 If you've ever used a different simulation in the past, you'd expect to control the simulation using a plain text “data file” or “configuration file”. RICH is different from other simulations in that the calculation is defined in a C++ file, that also contains the main function. Another major difference is that the simulation is not the entire program, but only a class. 
 
