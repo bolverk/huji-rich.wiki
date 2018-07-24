@@ -19,7 +19,7 @@ This only checks the serial tests. There are a few tests that have been parallel
 
 Next, we let clang lint review the code. To do that, return to RICH_ROOT and run
 
-`clang compiler=clang++`
+`scons compiler=clang++`
 
 This may give warnings about padding, but they are not crucial, and can be safely ignored. After that comes the cppcheck lint
 
