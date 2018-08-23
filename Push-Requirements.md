@@ -17,6 +17,8 @@ This only checks the serial tests. There are a few tests that have been parallel
 
 `PROCESS_NUM=2; TEST_PATH=newtonian/two_dimensional/noh2dNonConserve; MODE=parallel; make MODE=$MODE $MODE/$TEST_PATH/test_passed.res`
 
+`PROCESS_NUM=2; TEST_PATH=newtonian/two_dimensional/acoustic; MODE=parallel; make MODE=$MODE $MODE/$TEST_PATH/test_passed.res`
+
 Next, we let clang lint review the code. To do that, return to RICH_ROOT and run
 
 `scons compiler=clang++`
