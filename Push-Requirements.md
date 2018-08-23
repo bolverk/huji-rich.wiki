@@ -23,7 +23,7 @@ Next, we let clang lint review the code. To do that, return to RICH_ROOT and run
 
 This may give warnings about padding, but they are not crucial, and can be safely ignored. After that comes the cppcheck lint
 
-`cppcheck ./source --enable=style`
+`cppcheck ./source --enable=style --std=c++03`
 
 Finally, all the code has to be documented
 
