@@ -67,9 +67,9 @@ h5_file_name = 'snapshot.h5'
 g = 5./3. # Adiabatic index
 
 f = h5py.File(h5_file_name)
-pylab.tricontourf(f['x_coordinate'],
-                  f['y_coordinate'],
-                  numpy.log(f['pressure'])-g*numpy.log(f['density']))
+pylab.tricontourf(f['geometry']['x_coordinate'],
+                  f['geometry']['y_coordinate'],
+                  numpy.log(f['hydrodynamic']['pressure'])-g*numpy.log(f['hydrodynamic']['density']))
 f.close()
 pylab.show()
 ```
