@@ -6,18 +6,24 @@ The default way to extract data from the simulation is to dump it to an HDF5 fil
 
 The data inside an HDF5 file is in binary format, and is divided into different labelled bins. It can be read using the h5py python package. In what follows we explain what is stored in each of the different fields inside an HDF5 file
 
-
-  * **time** Time of the simulation
   * **Cycle** number Number of times a time advance was called
+  * **geometry/CM_x_coordinate** - X coordinate of the cell's centre
+  * **geometry/CM_x_coordinate** - X coordinate of the cell's centre
+  * **geometry/n_vertices** - Number of vertices of each cell
   * **geometry/x_coordinate** - X coordinate of the mesh generating points
   * **geometry/y_coordinate** - Y coordinate of the mesh generating points
   * **geometry/x_vertices** X component of the vertices of the cells
   * **geometry/y_vertices** Y component of the vertices of the cells
   * **geometry/n_vertices** Number of vertices around each mesh generating point
   * **hydrodynamic/density** - Density
+  * **hydrodynamic/energy** - Cell energy
+  * **hydrodynamic/mass** - Cell mass
   * **hydrodynamic/pressure** - Pressure
   * **hydrodynamic/x_velocity** - X component of the material velocity
   * **hydrodynamic/y_velocity** - Y component of the material velocity
+  * **hydrodynamic/x_momentum** - X component of the cell's momentum
+  * **hydrodynamic/y_momentum** - Y component of the cell's momentum
+  * **time** Time of the simulation
 
 # Patch Plot
 In this kind of plot, each cell is added to the plot area and painted individually. The advantage in using such plot is that it shows the tessellation, and the disadvantage is that it is very slow. We have implemented scripts in both python and matlab to draw such plots.
